@@ -1,0 +1,252 @@
+:root {
+  --sticker-rotate: 30deg;
+  --sticker-p: 10px;
+  --sticker-peelback-rest: 0%;
+  --sticker-peelback-hover: 30%;
+  --sticker-peelback-active: 40%;
+  --sticker-peel-easing: power3.out;
+  --sticker-peel-hover-easing: power2.out;
+  --sticker-start: calc(-1 * var(--sticker-p));
+  --sticker-end: calc(100% + var(--sticker-p));
+  --sticker-shadow-opacity: 0.6;
+  --sticker-lighting-constant: 0.1;
+  --peel-direction: 0deg;
+}
+
+.sticker-container {
+  position: relative;
+  transform: rotate(var(--peel-direction));
+  transform-origin: center;
+}
+
+.sticker-container * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sticker-main {
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-peelback-rest),
+    var(--sticker-end) var(--sticker-peelback-rest),
+    var(--sticker-end) var(--sticker-end),
+    var(--sticker-start) var(--sticker-end)
+  );
+  transition: clip-path 0.6s ease-out;
+  filter: url(#dropShadow);
+}
+
+.sticker-main > * {
+  transform: rotate(calc(-1 * var(--peel-direction)));
+}
+
+.sticker-lighting {
+  filter: url(#pointLight);
+}
+
+.sticker-container:hover .sticker-main,
+.sticker-container.touch-active .sticker-main {
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-peelback-hover),
+    var(--sticker-end) var(--sticker-peelback-hover),
+    var(--sticker-end) var(--sticker-end),
+    var(--sticker-start) var(--sticker-end)
+  );
+}
+
+.sticker-container:active .sticker-main {
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-peelback-active),
+    var(--sticker-end) var(--sticker-peelback-active),
+    var(--sticker-end) var(--sticker-end),
+    var(--sticker-start) var(--sticker-end)
+  );
+}
+
+.sticker-image {
+  transform: rotate(var(--sticker-rotate));
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: calc(-100% + 2 * var(--sticker-peelback-rest) - 1px);
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-start),
+    var(--sticker-end) var(--sticker-start),
+    var(--sticker-end) var(--sticker-peelback-rest),
+    var(--sticker-start) var(--sticker-peelback-rest)
+  );
+  transform: scaleY(-1);
+  transition: all 0.6s ease-out;
+}
+
+.flap > * {
+  transform: rotate(calc(-1 * var(--peel-direction)));
+}
+
+.sticker-container:hover .flap,
+.sticker-container.touch-active .flap {
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-start),
+    var(--sticker-end) var(--sticker-start),
+    var(--sticker-end) var(--sticker-peelback-hover),
+    var(--sticker-start) var(--sticker-peelback-hover)
+  );
+  top: calc(-100% + 2 * var(--sticker-peelback-hover) - 1px);
+}
+
+.sticker-container:active .flap {
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-start),
+    var(--sticker-end) var(--sticker-start),
+    var(--sticker-end) var(--sticker-peelback-active),
+    var(--sticker-start) var(--sticker-peelback-active)
+  );
+  top: calc(-100% + 2 * var(--sticker-peelback-active) - 1px);
+}
+
+.flap-lighting {
+  filter: url(#pointLightFlipped);
+}
+
+.flap-image {
+  transform: rotate(var(--sticker-rotate));
+  filter: url(#expandAndFill);
+}
+
+.draggable {
+  position: relative;
+  cursor: grab;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .draggable {
+    cursor: default;
+  }
+  .sticker-container {
+    touch-action: none;
+  }
+}
+
+.sticker-image,
+.flap-image {
+  width: var(--sticker-width, 200px);
+}
+
+.sticker-main,
+.flap {
+  will-change: clip-path, transform;
+}
+
+/* One-shot slap: lands with flap fully peeled up, then curls down to rest. */
+@keyframes sticker-slap-main {
+  0% {
+    clip-path: polygon(
+      var(--sticker-start) var(--sticker-peelback-active),
+      var(--sticker-end) var(--sticker-peelback-active),
+      var(--sticker-end) var(--sticker-end),
+      var(--sticker-start) var(--sticker-end)
+    );
+  }
+  60% {
+    clip-path: polygon(
+      var(--sticker-start) calc(var(--sticker-peelback-rest) - 4%),
+      var(--sticker-end) calc(var(--sticker-peelback-rest) - 4%),
+      var(--sticker-end) var(--sticker-end),
+      var(--sticker-start) var(--sticker-end)
+    );
+  }
+  100% {
+    clip-path: polygon(
+      var(--sticker-start) var(--sticker-peelback-rest),
+      var(--sticker-end) var(--sticker-peelback-rest),
+      var(--sticker-end) var(--sticker-end),
+      var(--sticker-start) var(--sticker-end)
+    );
+  }
+}
+@keyframes sticker-slap-flap {
+  0% {
+    clip-path: polygon(
+      var(--sticker-start) var(--sticker-start),
+      var(--sticker-end) var(--sticker-start),
+      var(--sticker-end) var(--sticker-peelback-active),
+      var(--sticker-start) var(--sticker-peelback-active)
+    );
+    top: calc(-100% + 2 * var(--sticker-peelback-active) - 1px);
+  }
+  60% {
+    clip-path: polygon(
+      var(--sticker-start) var(--sticker-start),
+      var(--sticker-end) var(--sticker-start),
+      var(--sticker-end) calc(var(--sticker-peelback-rest) - 4%),
+      var(--sticker-start) calc(var(--sticker-peelback-rest) - 4%)
+    );
+    top: calc(-100% + 2 * (var(--sticker-peelback-rest) - 4%) - 1px);
+  }
+  100% {
+    clip-path: polygon(
+      var(--sticker-start) var(--sticker-start),
+      var(--sticker-end) var(--sticker-start),
+      var(--sticker-end) var(--sticker-peelback-rest),
+      var(--sticker-start) var(--sticker-peelback-rest)
+    );
+    top: calc(-100% + 2 * var(--sticker-peelback-rest) - 1px);
+  }
+}
+.sticker-slap .sticker-main {
+  animation: sticker-slap-main 900ms cubic-bezier(.2,.9,.25,1.15) both;
+}
+.sticker-slap .flap {
+  animation: sticker-slap-flap 900ms cubic-bezier(.2,.9,.25,1.15) both;
+}
+
+/* Sticker reveal overlay animations */
+@keyframes sticker-reveal-backdrop {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes sticker-reveal-enter {
+  0%   { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+  55%  { transform: scale(1.08) rotate(8deg);  opacity: 1; }
+  75%  { transform: scale(0.97) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg);     opacity: 1; }
+}
+@keyframes sticker-reveal-exit {
+  0%   { transform: scale(1) rotate(0deg);      opacity: 1; }
+  100% { transform: scale(0.55) translateY(40px) rotate(-6deg); opacity: 0; }
+}
+@keyframes sticker-reveal-caption {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+@keyframes sticker-reveal-caption-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.sticker-reveal-enter {
+  animation: sticker-reveal-enter 700ms cubic-bezier(.2,.9,.25,1.2) both;
+}
+.sticker-reveal-exit {
+  animation: sticker-reveal-exit 480ms cubic-bezier(.4,.05,.6,1) both;
+}
+.sticker-reveal-enter-reduced,
+.sticker-reveal-exit-reduced {
+  animation: sticker-reveal-backdrop 240ms ease-out both;
+}
+.sticker-reveal-caption-in {
+  animation: sticker-reveal-caption 350ms ease-out 200ms both;
+}
+.sticker-reveal-caption-out {
+  animation: sticker-reveal-caption-out 240ms ease-out both;
+}

@@ -1,0 +1,1 @@
+TRUNCATE TABLE public.ratings, public.feedback, public.space_aggregates_daily, public.space_facts, public.devices RESTART IDENTITY CASCADE;

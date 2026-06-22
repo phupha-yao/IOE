@@ -1,0 +1,1 @@
+UPDATE public.spaces SET image_url = '/__l5e/assets-v1/048d3b51-9d1d-46c7-b359-24626fe7ec77/the-gallery.jpg' WHERE slug = 'the-gallery';

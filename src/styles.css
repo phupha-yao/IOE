@@ -1,0 +1,493 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sensory Scout — design tokens (DESIGN.md, oklch).
+ * Warm, botanical, AAA contrast. Inclusive Sans throughout.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-sans: "Inclusive Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Inclusive Sans", system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-monk-paper: var(--monk-paper);
+  --color-monk-paper-deep: var(--monk-paper-deep);
+  --color-monk-ink: var(--monk-ink);
+  --color-cicely-green: var(--cicely-green);
+  --color-cicely-yellow: var(--cicely-yellow);
+  --color-terracotta: var(--primary);
+
+  /* Kanban tone family — same luminance/chroma, hue rotates */
+  --color-tone-noise:    var(--tone-30);
+  --color-tone-light:    var(--tone-80);
+  --color-tone-crowd:    var(--tone-145);
+  --color-tone-temp:     var(--tone-250);
+  --color-tone-review:   var(--tone-285);
+  --color-tone-issue:    var(--tone-325);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.974 0.012 80);
+  --foreground: oklch(0.16 0.013 60);
+  --card: oklch(0.986 0.008 85);
+  --card-foreground: oklch(0.16 0.013 60);
+  --popover: oklch(0.986 0.008 85);
+  --popover-foreground: oklch(0.16 0.013 60);
+
+  --primary: oklch(0.45 0.135 40);
+  --primary-foreground: oklch(0.986 0.008 85);
+  --secondary: oklch(0.94 0.018 82);
+  --secondary-foreground: oklch(0.16 0.013 60);
+  --muted: oklch(0.93 0.018 82);
+  --muted-foreground: oklch(0.30 0.018 60);
+  --accent: oklch(0.94 0.025 82);
+  --accent-foreground: oklch(0.16 0.013 60);
+  --destructive: oklch(0.45 0.18 28);
+  --destructive-foreground: oklch(0.986 0.008 85);
+  --border: oklch(0.82 0.018 70);
+  --input: oklch(0.82 0.018 70);
+  --ring: oklch(0.46 0.155 40);
+
+  --monk-paper: oklch(0.965 0.018 82);
+  --monk-paper-deep: oklch(0.92 0.022 82);
+  --monk-ink: oklch(0.18 0.02 55);
+  --cicely-green: oklch(0.40 0.10 145);
+  --cicely-yellow: oklch(0.78 0.13 85);
+
+  /* Kanban tone family — DESIGN.md, AAA-safe with monk-paper foreground */
+  --tone-30:  oklch(0.46 0.14 30);
+  --tone-80:  oklch(0.46 0.14 80);
+  --tone-145: oklch(0.42 0.13 145);
+  --tone-250: oklch(0.46 0.14 250);
+  --tone-285: oklch(0.46 0.14 285);
+  --tone-325: oklch(0.46 0.14 325);
+
+  --chart-1: oklch(0.46 0.155 40);
+  --chart-2: oklch(0.40 0.10 145);
+  --chart-3: oklch(0.34 0.13 250);
+  --chart-4: oklch(0.65 0.13 85);
+  --chart-5: oklch(0.40 0.18 325);
+
+  --sidebar: oklch(0.965 0.018 82);
+  --sidebar-foreground: oklch(0.16 0.013 60);
+  --sidebar-primary: oklch(0.46 0.155 40);
+  --sidebar-primary-foreground: oklch(0.986 0.008 85);
+  --sidebar-accent: oklch(0.94 0.025 82);
+  --sidebar-accent-foreground: oklch(0.16 0.013 60);
+  --sidebar-border: oklch(0.82 0.018 70);
+  --sidebar-ring: oklch(0.46 0.155 40);
+}
+
+.dark {
+  --background: oklch(0.16 0.013 60);
+  --foreground: oklch(0.965 0.012 80);
+  --card: oklch(0.20 0.015 60);
+  --card-foreground: oklch(0.965 0.012 80);
+  --popover: oklch(0.20 0.015 60);
+  --popover-foreground: oklch(0.965 0.012 80);
+  --primary: oklch(0.72 0.155 40);
+  --primary-foreground: oklch(0.14 0.013 60);
+  --secondary: oklch(0.26 0.018 60);
+  --secondary-foreground: oklch(0.965 0.012 80);
+  --muted: oklch(0.26 0.018 60);
+  --muted-foreground: oklch(0.82 0.018 80);
+  --accent: oklch(0.26 0.018 60);
+  --accent-foreground: oklch(0.965 0.012 80);
+  --destructive: oklch(0.65 0.20 28);
+  --destructive-foreground: oklch(0.14 0.013 60);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.72 0.155 40);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Monk paper texture — two radial-dot layers + 38px rule lines */
+@utility monk-paper {
+  background-color: var(--color-monk-paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, oklch(0.18 0.02 55 / 0.06) 1px, transparent 0),
+    radial-gradient(circle at 7px 11px, oklch(0.18 0.02 55 / 0.04) 1px, transparent 0),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 37px,
+      oklch(0.18 0.02 55 / 0.05) 37px,
+      oklch(0.18 0.02 55 / 0.05) 38px
+    );
+  background-size: 16px 16px, 18px 22px, 100% 38px;
+}
+
+@utility hairline {
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: var(--color-border);
+}
+
+/* ── Risograph card system ── thick black border + hard offset shadow */
+:root {
+  --riso-ink: #1a1613;
+  --riso-bubblegum: #ffbcf9;
+  --riso-tangerine: #ff7f24;
+  --riso-lime: #b6f06a;
+  --riso-butter: #ffd84a;
+  --riso-sky: #9ecdff;
+  --riso-lilac: #c8b8ff;
+  /* Extended palette (reference swatches) — all AAA against --riso-ink */
+  --riso-cecily: #fff8df;
+  --riso-sweetpea: #c4c3e3;
+  --riso-daffodil: #fdf8e2;
+  --riso-freshdill: #a3b565;
+  --riso-zinnia: #f58258;
+  --riso-apricot: #fcdd9d;
+}
+
+@utility riso-card {
+  border: 2px solid var(--riso-ink);
+  border-radius: 22px;
+  box-shadow: 2px 2px 0 0 var(--riso-ink);
+  color: var(--riso-ink);
+}
+@utility riso-card-lg {
+  border: 2.5px solid var(--riso-ink);
+  border-radius: 28px;
+  box-shadow: 3px 3px 0 0 var(--riso-ink);
+  color: var(--riso-ink);
+}
+@utility riso-press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.riso-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--riso-ink) !important;
+}
+
+/* Deeper press feedback for tappable controls. Pure CSS so it works
+   everywhere regardless of haptics support. */
+@utility press-squish {
+  transition: transform 110ms cubic-bezier(.2,.8,.2,1), box-shadow 110ms ease, filter 110ms ease;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.press-squish:active {
+  transform: scale(0.94) translateY(1px);
+  filter: brightness(0.97);
+}
+
+/* halftone dot overlay — subtle, fades from bottom to top */
+@utility riso-halftone {
+  background-image: radial-gradient(circle at 1px 1px, rgba(26,22,19,0.18) 0.8px, transparent 1.4px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 75%);
+          mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 75%);
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* faint riso grain overlay */
+@utility riso-grain {
+  position: relative;
+  isolation: isolate;
+}
+.riso-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(rgba(26,22,19,0.14) 1px, transparent 1.2px),
+    radial-gradient(rgba(26,22,19,0.08) 0.6px, transparent 0.9px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+/* Riso misregistration flecks — soft cyan/magenta speckle overlay */
+@utility riso-flecks {
+  position: relative;
+}
+.riso-flecks::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--riso-bubblegum) 70%, transparent) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 82% 36%, color-mix(in oklab, var(--riso-sky) 70%, transparent) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 30% 78%, color-mix(in oklab, var(--riso-butter) 70%, transparent) 1px, transparent 1.4px),
+    radial-gradient(circle at 68% 88%, color-mix(in oklab, var(--riso-lime) 70%, transparent) 1px, transparent 1.4px);
+  background-size: 60px 60px, 80px 80px, 70px 70px, 90px 90px;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  z-index: 0;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+
+@utility font-ui {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+@utility skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-monk-ink);
+  color: var(--color-monk-paper);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  &:focus {
+    left: 12px;
+    top: 12px;
+  }
+}
+
+/* Motion keyframes */
+@keyframes ss-bubble-in {
+  0%   { transform: scale(0.7); opacity: 0; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ss-card-flip-in {
+  0%   { transform: perspective(600px) rotateY(80deg); opacity: 0; }
+  100% { transform: perspective(600px) rotateY(0); opacity: 1; }
+}
+@keyframes ss-pill-sweep-in {
+  0%   { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes ss-panel-in {
+  0%   { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes ss-chip-pop {
+  0%   { transform: scale(0.92); }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes ss-float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes ss-slide-up {
+  0%   { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@utility anim-bubble-in     { animation: ss-bubble-in 280ms cubic-bezier(.4, 1.6, .4, 1) both; }
+@utility anim-card-flip-in  { animation: ss-card-flip-in 320ms ease-out both; }
+@utility anim-pill-sweep-in { animation: ss-pill-sweep-in 520ms cubic-bezier(.2, .8, .2, 1) both; }
+@utility anim-panel-in      { animation: ss-panel-in 280ms ease-out both; }
+@utility anim-chip-pop      { animation: ss-chip-pop 360ms cubic-bezier(.4, 1.6, .4, 1) both; }
+@utility anim-float-soft    { animation: ss-float-soft 4.5s ease-in-out infinite; }
+@utility anim-slide-up      { animation: ss-slide-up 240ms ease-out both; }
+
+/* Stamp slam — confirmation reward */
+@keyframes ss-stamp-slam {
+  0%   { transform: scale(0.2) rotate(-28deg); opacity: 0; }
+  60%  { transform: scale(1.12) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+@utility anim-stamp-slam { animation: ss-stamp-slam 550ms cubic-bezier(.5, 1.5, .4, 1) both; }
+
+/* Reward ring burst on confirmation */
+@keyframes ss-ring-burst {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+@utility anim-ring-burst { animation: ss-ring-burst 900ms ease-out both; }
+
+@keyframes ss-confetti-pop {
+  0%   { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(var(--cx, 0), var(--cy, 0)) scale(1) rotate(var(--cr, 0deg)); opacity: 0; }
+}
+@utility anim-confetti { animation: ss-confetti-pop 1200ms ease-out both; }
+
+/* Live pulse dot — v2 aPulseDot */
+@keyframes ss-pulse-dot {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%      { transform: scale(1.4); opacity: 0.5; }
+}
+@utility anim-pulse-dot { animation: ss-pulse-dot 2.4s ease-in-out infinite; }
+
+/* Idle sticker wobble */
+@keyframes ss-wobble-soft {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg);  }
+}
+@utility anim-wobble-soft { animation: ss-wobble-soft 3.6s ease-in-out infinite; }
+
+/* Passport page-turn slides */
+@keyframes ss-page-in-right {
+  from { transform: translateX(28%); opacity: 0; }
+  to   { transform: translateX(0);   opacity: 1; }
+}
+@keyframes ss-page-in-left {
+  from { transform: translateX(-28%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@utility anim-page-in-right { animation: ss-page-in-right 320ms cubic-bezier(.4,.1,.3,1) both; }
+@utility anim-page-in-left  { animation: ss-page-in-left  320ms cubic-bezier(.4,.1,.3,1) both; }
+
+/* Stamp inked moment, one-shot when a slot becomes collected */
+@keyframes ss-stamp-pop {
+  0%   { transform: scale(0.92) rotate(var(--pop-rot, 0deg)); opacity: 0.7; }
+  55%  { transform: scale(1.025) rotate(calc(var(--pop-rot, 0deg) + 1.5deg)); opacity: 1; }
+  100% { transform: scale(1) rotate(var(--pop-rot, 0deg)); opacity: 1; }
+}
+@utility anim-stamp-pop { animation: ss-stamp-pop 180ms cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes ss-ink-bleed {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.05); opacity: 0.22; }
+  100% { transform: scale(1); opacity: 0.18; }
+}
+@utility anim-ink-bleed { animation: ss-ink-bleed 220ms ease-out both; }
+
+/* Flip card entrance: scale-in from press point */
+@keyframes ss-flip-enter {
+  0%   { transform: scale(0.65); opacity: 0; }
+  60%  { opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@utility anim-flip-enter { animation: ss-flip-enter 260ms cubic-bezier(.2,.8,.3,1) both; }
+
+/* Ombre wave — one-shot magical ripple from tap origin */
+@keyframes ss-ombre-wave {
+  0%   { transform: scale(0.2); opacity: 0; }
+  20%  { opacity: 0.85; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@utility riso-wave {
+  background: radial-gradient(
+    circle at 50% 60%,
+    color-mix(in oklab, var(--wave-accent, var(--riso-bubblegum)) 85%, transparent) 0%,
+    color-mix(in oklab, var(--riso-sky) 60%, transparent) 30%,
+    color-mix(in oklab, var(--riso-lime) 50%, transparent) 55%,
+    color-mix(in oklab, var(--riso-butter) 35%, transparent) 75%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  border-radius: inherit;
+  transform-origin: 50% 60%;
+  animation: ss-ombre-wave 720ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* Safe-area bottom padding for fixed tab bar */
+@utility safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+/* Native range restyled for slider layout (AAA tap target) */
+.ss-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  border-radius: 999px;
+  background: oklch(0.98 0.01 85 / 0.18);
+  outline: none;
+}
+.ss-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-monk-paper);
+  border: 3px solid var(--color-monk-ink);
+  cursor: pointer;
+}
+.ss-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-monk-paper);
+  border: 3px solid var(--color-monk-ink);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
